@@ -3,6 +3,8 @@
 # Build and runtime artifacts
 target/
 .runtime/
+__pycache__/
+*.pyc
 
 # Temporary/generated work
 jmx-monitoring-performance-test-generated/
