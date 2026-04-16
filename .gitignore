@@ -1,0 +1,20 @@
+.DS_Store
+
+# Build and runtime artifacts
+target/
+.runtime/
+
+# Temporary/generated work
+jmx-monitoring-performance-test-generated/
+
+# Intermediate benchmark outputs
+results/
+results-smoke/
+results-smoke2/
+results-wrk-smoke/
+results-wrk-10/
+
+# Temporary reports
+doc/検証レポート-smoke.md
+doc/検証レポート-smoke2.md
+doc/検証レポート-wrk-smoke.md

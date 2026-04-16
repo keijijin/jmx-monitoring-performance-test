@@ -1,0 +1,16 @@
+spring:
+  main:
+    banner-mode: "off"
+    web-application-type: none
+
+camel:
+  main:
+    run-controller: true
+
+app:
+  http:
+    port: 18080
+
+management:
+  endpoints:
+    enabled-by-default: false

@@ -1,0 +1,7 @@
+timestamp,elapsed_ms,query_count,xnio_worker_thread_count,xnio_busy_worker_thread_count,xnio_io_thread_count,eqe_active_count,eqe_queue_size,eqe_max_threads
+2026-04-16T03:42:22.319937Z,127,0,,,,96,104,
+2026-04-16T03:42:52.343050Z,30151,0,,,,96,104,
+2026-04-16T03:43:22.356088Z,60172,0,,,,96,104,
+2026-04-16T03:43:52.372493Z,90184,0,,,,96,104,
+2026-04-16T03:44:22.390657Z,120199,0,,,,96,104,
+2026-04-16T03:44:52.404261Z,150216,0,,,,96,104,

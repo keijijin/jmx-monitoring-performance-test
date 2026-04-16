@@ -1,0 +1,5 @@
+avg_cpu_percent,avg_latency_ms,avg_query_count,errors,fgc_delta,fgct_delta,jmx_samples,label,max_busy_worker_threads,max_cpu_percent,max_eqe_queue_size,non_200_responses,p95_latency_ms,p99_latency_ms,pattern,rps,run_count,ygc_delta
+35.53271834677875,24.131585899999997,,0.0,0.0,0.273,,JMX OFF / EQE OFF,,155.68,,0.0,26.324099999999998,28.364600000000003,A,8291.825036999999,10,0.0
+41.41107037940931,24.2905066,,20.0,0.0,0.2346,,JMX ON / EQE OFF,,177.41,,0.0,26.791500000000003,28.9549,B,8233.8002301,10,0.0
+57.16678035200069,25.5775769,0.0,199.3,0.0,0.2893,7.4,JMX ON / EQE ON / low-frequency polling,0.0,155.84,104.0,0.0,28.699,31.006600000000002,C,5236.2450047,10,0.0
+50.289316194405785,25.2447682,31.0,60.0,0.0,0.273,277.8,JMX ON / EQE ON / high-frequency polling,0.0,158.26,104.0,0.0,28.5551,30.9009,D,7018.0271225999995,10,0.0

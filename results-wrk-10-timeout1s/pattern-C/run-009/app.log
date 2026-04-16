@@ -1,0 +1,18 @@
+2026-04-16T14:03:03.059+09:00  INFO 54136 --- [           main] .JmxMonitoringPerformanceTestApplication : Starting JmxMonitoringPerformanceTestApplication using Java 21.0.7 with PID 54136 (/Users/kjin/mobills/jmx-monitoring-performance-test/target/jmx-monitoring-performance-test-1.0-SNAPSHOT.jar started by kjin in /Users/kjin/mobills/jmx-monitoring-performance-test)
+2026-04-16T14:03:03.061+09:00  INFO 54136 --- [           main] .JmxMonitoringPerformanceTestApplication : No active profile set, falling back to 1 default profile: "default"
+2026-04-16T14:03:04.020+09:00  INFO 54136 --- [           main] o.a.c.impl.engine.AbstractCamelContext   : Apache Camel 4.10.3.redhat-00020 (camel-1) is starting
+2026-04-16T14:03:04.036+09:00  INFO 54136 --- [           main] o.a.c.c.undertow.DefaultUndertowHost     : Starting Undertow server on http://0.0.0.0:18080
+2026-04-16T14:03:04.037+09:00  INFO 54136 --- [           main] io.undertow                              : starting server: Undertow - 2.3.18.SP1-redhat-00001
+2026-04-16T14:03:04.041+09:00  INFO 54136 --- [           main] org.xnio                                 : XNIO version 3.8.16.Final
+2026-04-16T14:03:04.046+09:00  INFO 54136 --- [           main] org.xnio.nio                             : XNIO NIO Implementation Version 3.8.16.Final
+2026-04-16T14:03:04.058+09:00  INFO 54136 --- [           main] org.jboss.threads                        : JBoss Threads version 3.5.0.Final
+2026-04-16T14:03:04.101+09:00  INFO 54136 --- [           main] o.a.c.impl.engine.AbstractCamelContext   : Routes startup (total:1)
+2026-04-16T14:03:04.101+09:00  INFO 54136 --- [           main] o.a.c.impl.engine.AbstractCamelContext   :     Started undertow-test-route (http://0.0.0.0:18080/test)
+2026-04-16T14:03:04.102+09:00  INFO 54136 --- [           main] o.a.c.impl.engine.AbstractCamelContext   : Apache Camel 4.10.3.redhat-00020 (camel-1) started in 81ms (build:0ms init:0ms start:81ms boot:431ms)
+2026-04-16T14:03:04.103+09:00  INFO 54136 --- [           main] .JmxMonitoringPerformanceTestApplication : Started JmxMonitoringPerformanceTestApplication in 1.21 seconds (process running for 1.521)
+2026-04-16T14:08:05.015+09:00  INFO 54136 --- [ionShutdownHook] o.a.c.impl.engine.AbstractCamelContext   : Apache Camel 4.10.3.redhat-00020 (camel-1) is shutting down (timeout:45s)
+2026-04-16T14:08:05.019+09:00  INFO 54136 --- [ - ShutdownTask] o.a.c.c.undertow.DefaultUndertowHost     : Stopping Undertow server on http://0.0.0.0:18080
+2026-04-16T14:08:05.020+09:00  INFO 54136 --- [ - ShutdownTask] io.undertow                              : stopping server: Undertow - 2.3.18.SP1-redhat-00001
+2026-04-16T14:08:05.025+09:00  INFO 54136 --- [ionShutdownHook] o.a.c.impl.engine.AbstractCamelContext   : Routes stopped (total:1)
+2026-04-16T14:08:05.025+09:00  INFO 54136 --- [ionShutdownHook] o.a.c.impl.engine.AbstractCamelContext   :     Stopped undertow-test-route (http://0.0.0.0:18080/test)
+2026-04-16T14:08:05.027+09:00  INFO 54136 --- [ionShutdownHook] o.a.c.impl.engine.AbstractCamelContext   : Apache Camel 4.10.3.redhat-00020 (camel-1) shutdown in 12ms (uptime:5m1s)
