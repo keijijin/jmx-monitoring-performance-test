@@ -1,4 +1,4 @@
-# 推奨構成実装手順
+# EQE非依存監視実装手順
 
 ## 1. 目的
 
@@ -10,7 +10,7 @@ EQE の `active-count` を常時有効化せず、低負荷な常設監視とし
 - 障害解析時のみ EQE や詳細調査を追加する運用
 
 本手順は、PoC で追加した `LightweightOperationalMonitor` をベースに、
-推奨構成を実装・適用する際の作業順をまとめたものである。
+EQE非依存監視を実装・適用する際の作業順をまとめたものである。
 
 ## 2. 実装方針
 
@@ -100,7 +100,7 @@ java \
 -Djboss.threads.eqe.statistics.active-count=true
 ```
 
-## 5. 軽量監視の実装
+## 5. EQE非依存監視の実装
 
 ### 5.1 サンプル実装
 
@@ -196,7 +196,7 @@ java -cp target/classes com.example.jmxpoc.LightweightOperationalMonitor \
 
 ## 9. 検証手順
 
-### 9.1 軽量監視の単体確認
+### 9.1 EQE非依存監視の単体確認
 
 ```bash
 java -cp target/classes com.example.jmxpoc.LightweightOperationalMonitor \
@@ -220,6 +220,6 @@ wrk -t4 -c100 -d10s http://127.0.0.1:18080/test
 ## 10. 関連資料
 
 - `doc/EQE依存確認.md`
-- `doc/代替監視設計.md`
+- `doc/EQE非依存監視設計.md`
 - `doc/監視方式比較レポート.md`
 - `doc/監視ノウハウガイド.md`

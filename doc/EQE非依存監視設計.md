@@ -1,8 +1,8 @@
-# 代替監視設計
+# EQE非依存監視設計
 
 ## 1. 判断
 
-以下の提案には、**概ね賛成**である。
+本 PoC で検討した EQE非依存監視の方針は、常設監視の構成として妥当である。
 
 - `BusyWorkerThreadCount` を本番常設監視の必須指標から外す
 - XNIO の軽量指標、JVM / OS 指標、HTTP 応答指標を組み合わせた相関監視に寄せる
@@ -17,7 +17,7 @@
 
 ## 2. 採用方針
 
-本 PoC では、EQE を使わない常時監視の推奨構成を以下とする。
+本 PoC では、EQE非依存監視の常設監視構成を以下とする。
 
 ### 2.1 XNIO の入口監視
 
@@ -81,7 +81,7 @@ java \
   -jar target/jmx-monitoring-performance-test-1.0-SNAPSHOT.jar
 ```
 
-### 4.2 軽量監視の取得
+### 4.2 EQE非依存監視の取得
 
 ```bash
 java -cp target/classes com.example.jmxpoc.LightweightOperationalMonitor \
@@ -168,7 +168,7 @@ timestamp,...,xnio_worker_pool_size,...,xnio_worker_queue_size,...,jvm_thread_co
 
 ## 7. 結論
 
-提案内容には賛成する。
+本構成は、常設監視の候補として採用可能と判断する。
 
 本環境では、EQE を使わずとも `org.xnio` の軽量指標と JVM / OS / HTTP 応答の相関監視で、
 運用監視として十分成立する。

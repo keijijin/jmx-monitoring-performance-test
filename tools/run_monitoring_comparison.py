@@ -242,9 +242,9 @@ def generate_report(report_path, results_dir, summary_rows, all_run_rows, args, 
 
     comparisons = [
         ("B", "E", "EQE 常時監視の追加影響"),
-        ("B", "L1", "軽量監視 (1秒間隔) の追加影響"),
-        ("B", "L30", "軽量監視 (30秒間隔) の追加影響"),
-        ("E", "L30", "EQE監視と推奨構成の比較"),
+        ("B", "L1", "EQE非依存監視 (1秒間隔) の追加影響"),
+        ("B", "L30", "EQE非依存監視 (30秒間隔) の追加影響"),
+        ("E", "L30", "EQE監視とEQE非依存監視の比較"),
     ]
 
     lines = []
@@ -252,8 +252,8 @@ def generate_report(report_path, results_dir, summary_rows, all_run_rows, args, 
     lines.append("")
     lines.append("## 1. 概要")
     lines.append("")
-    lines.append("EQE を用いた監視構成と、推奨する軽量監視構成の性能影響を同一ベンチマーク条件で比較した。")
-    lines.append("今回の比較では、`JMX ON / EQE OFF / no polling` を基準に、`EQE polling 1s`、`lightweight polling 1s`、`lightweight polling 30s` を評価した。")
+    lines.append("EQE を用いた監視構成と、EQE非依存監視の性能影響を同一ベンチマーク条件で比較した。")
+    lines.append("今回の比較では、`JMX ON / EQE OFF / no polling` を基準に、`EQE polling 1s`、`EQE-independent polling 1s`、`EQE-independent polling 30s` を評価した。")
     lines.append("")
     lines.append("## 2. 実行環境")
     lines.append("")
@@ -305,15 +305,15 @@ def generate_report(report_path, results_dir, summary_rows, all_run_rows, args, 
     lines.append("")
     lines.append("- `B` は JMX を有効化しただけの基準ケースであり、監視プロセス自体を起動していない。")
     lines.append("- `E` は EQE の `active-count` を常時有効化したうえで、毎秒ポーリングを行う条件である。")
-    lines.append("- `L1` は推奨構成を保ったまま毎秒ポーリングする厳しめの条件であり、`L30` は本来の推奨運用に近い。")
+    lines.append("- `L1` は EQE非依存監視を保ったまま毎秒ポーリングする厳しめの条件であり、`L30` は本来の想定運用に近い。")
     lines.append(f"- 今回の短縮比較では RPS とレイテンシの差は全体に小さく、差分は主として CPU に現れた。`B` 比で `E` は CPU `{run_poc.percent_change(summary_by_pattern['B']['avg_cpu_percent'], summary_by_pattern['E']['avg_cpu_percent']):.2f}%`、`L1` は `{run_poc.percent_change(summary_by_pattern['B']['avg_cpu_percent'], summary_by_pattern['L1']['avg_cpu_percent']):.2f}%`、`L30` は `{run_poc.percent_change(summary_by_pattern['B']['avg_cpu_percent'], summary_by_pattern['L30']['avg_cpu_percent']):.2f}%` だった。")
-    lines.append(f"- `E` と `L30` を比べると、推奨構成側は CPU が `{run_poc.percent_change(summary_by_pattern['E']['avg_cpu_percent'], summary_by_pattern['L30']['avg_cpu_percent']):.2f}%` で、RPS とレイテンシはほぼ同等だった。短縮条件では、推奨構成のほうが少なくとも EQE 常時監視より重くはなっていない。")
-    lines.append("- 既存の長時間 PoC では `B` と `C` の差分が大きく、EQE 統計有効化条件で RPS `-36.41%`、CPU `+38.05%` が出ていた。今回の短縮比較はその長時間 PoC を置き換えるものではなく、推奨構成が追加の監視方式として軽量側に寄るかを確認する位置づけである。")
+    lines.append(f"- `E` と `L30` を比べると、EQE非依存監視側は CPU が `{run_poc.percent_change(summary_by_pattern['E']['avg_cpu_percent'], summary_by_pattern['L30']['avg_cpu_percent']):.2f}%` で、RPS とレイテンシはほぼ同等だった。短縮条件では、EQE非依存監視のほうが少なくとも EQE 常時監視より重くはなっていない。")
+    lines.append("- 既存の長時間 PoC では `B` と `C` の差分が大きく、EQE 統計有効化条件で RPS `-36.41%`、CPU `+38.05%` が出ていた。今回の短縮比較はその長時間 PoC を置き換えるものではなく、EQE非依存監視が追加の監視方式として軽量側に寄るかを確認する位置づけである。")
     lines.append("")
     lines.append("## 6. 結論")
     lines.append("")
-    lines.append("- 推奨構成の軽量監視は、少なくとも今回の `30秒 x 3回` の短縮比較では、EQE 常時監視より低負荷寄りと判断できる。")
-    lines.append(f"- 特に `L30` は、`E` と比較して RPS / レイテンシをほぼ維持したまま CPU を `{run_poc.percent_change(summary_by_pattern['E']['avg_cpu_percent'], summary_by_pattern['L30']['avg_cpu_percent']):.2f}%` 低く抑えており、数十秒間隔で既存メトリクスを読む本来の想定に近い構成として妥当である。")
+    lines.append("- EQE非依存監視は、少なくとも今回の `30秒 x 3回` の短縮比較では、EQE 常時監視より低負荷寄りと判断できる。")
+    lines.append(f"- 特に `L30` は、`E` と比較して RPS / レイテンシをほぼ維持したまま CPU を `{run_poc.percent_change(summary_by_pattern['E']['avg_cpu_percent'], summary_by_pattern['L30']['avg_cpu_percent']):.2f}%` 低く抑えており、数十秒間隔で既存メトリクスを読む EQE非依存監視として妥当である。")
     lines.append(f"- `L1` でも CPU 増加は `{run_poc.percent_change(summary_by_pattern['B']['avg_cpu_percent'], summary_by_pattern['L1']['avg_cpu_percent']):.2f}%` に留まっており、厳しめの毎秒ポーリングでも EQE 常時監視より軽量だった。")
     lines.append("- ただし、最終判断は対象業務に近い本番同等条件での追加確認を前提とする。")
     lines.append("")
@@ -323,7 +323,7 @@ def generate_report(report_path, results_dir, summary_rows, all_run_rows, args, 
     lines.append(f"- 実行単位の詳細サマリ: `{(results_rel_path / 'all-runs.csv').as_posix()}`")
     lines.append(f"- パターン別詳細: `{(results_rel_path / 'pattern-*/run-*').as_posix()}`")
     lines.append(f"- グラフ: `{rps_chart_path.as_posix()}`, `{cpu_chart_path.as_posix()}`")
-    lines.append("- 実装手順: `推奨構成実装手順.md`")
+    lines.append("- 実装手順: `EQE非依存監視実装手順.md`")
     lines.append("")
     pathlib.Path(report_path).write_text("\n".join(lines), encoding="utf-8")
 

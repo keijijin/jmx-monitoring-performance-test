@@ -33,9 +33,9 @@ Spring Boot + Apache Camel + Undertow で構成した最小アプリケーショ
 - `tools/wrk_report.lua`: `wrk` の結果を JSON 化する補助スクリプト
 - `doc/PoC手順.md`: 検証手順書
 - `doc/EQE依存確認.md`: `BusyWorkerThreadCount` と XNIO MBean の再現確認
-- `doc/代替監視設計.md`: EQE を使わない軽量監視の実装例
-- `doc/監視方式比較レポート.md`: EQE監視と軽量監視の性能比較
-- `doc/推奨構成実装手順.md`: 推奨構成の実装手順
+- `doc/EQE非依存監視設計.md`: EQE非依存監視の設計方針
+- `doc/監視方式比較レポート.md`: EQE監視とEQE非依存監視の性能比較
+- `doc/EQE非依存監視実装手順.md`: EQE非依存監視の実装手順
 - `doc/監視ノウハウガイド.md`: 相関監視で状態判断するための運用ガイド
 - `doc/検証プラン.md`: 検証プラン
 - `doc/検証レポート.md`: 最終レポート
@@ -64,9 +64,9 @@ mvn clean package
 
 JMX の MBean 列挙と `BusyWorkerThreadCount` の確認だけを行いたい場合は、検証用 CLI `com.example.jmxpoc.JmxMBeanInspector` も利用できます。実行例と確認結果は `doc/EQE依存確認.md` に記載しています。
 
-EQE を常時有効化しない代替監視を試したい場合は、`com.example.jmxpoc.LightweightOperationalMonitor` を利用できます。実行例と実測結果は `doc/代替監視設計.md` に記載しています。
+EQE非依存監視を試したい場合は、`com.example.jmxpoc.LightweightOperationalMonitor` を利用できます。実行例と実測結果は `doc/EQE非依存監視設計.md` に記載しています。
 
-EQE 監視と軽量監視の性能差を比較したい場合は、`tools/run_monitoring_comparison.py` を利用できます。比較結果は `doc/監視方式比較レポート.md`、実装手順は `doc/推奨構成実装手順.md` に記載しています。
+EQE 監視と EQE非依存監視の性能差を比較したい場合は、`tools/run_monitoring_comparison.py` を利用できます。比較結果は `doc/監視方式比較レポート.md`、実装手順は `doc/EQE非依存監視実装手順.md` に記載しています。
 
 監視項目の意味や、どのメトリクスをどう組み合わせて状態判断するかを整理したい場合は `doc/監視ノウハウガイド.md` を参照してください。
 

@@ -172,4 +172,4 @@ Sample 1/12
 - `BusyWorkerThreadCount` 同等の値を、`active-count` 無効のまま別 MBean から取得する代替手段は見当たらない
 - JConsole では `jboss.xnio` に加えて `org.xnio` 配下も確認対象に含めるべきである
 
-EQE を使わない代替監視の実装例と実測結果は `doc/代替監視設計.md` を参照。
+EQE非依存監視の実装例と実測結果は `doc/EQE非依存監視設計.md` を参照。
