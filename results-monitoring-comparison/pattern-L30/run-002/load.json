@@ -1,0 +1,10 @@
+{
+  "duration_seconds": 30.078062,
+  "total_requests": 248556,
+  "requests_per_second": 8263.697309,
+  "avg_latency_ms": 24.222874,
+  "p95_latency_ms": 26.382,
+  "p99_latency_ms": 29.021,
+  "errors": 0,
+  "non_200_responses": 0
+}

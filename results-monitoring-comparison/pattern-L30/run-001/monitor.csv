@@ -1,0 +1,2 @@
+timestamp,elapsed_ms,xnio_object_name,xnio_worker_pool_size,xnio_core_worker_pool_size,xnio_max_worker_pool_size,xnio_worker_queue_size,xnio_io_thread_count,jvm_thread_count,jvm_peak_thread_count,jvm_daemon_thread_count,process_cpu_load,system_cpu_load,system_load_average,gc_collection_count,gc_collection_time_ms,http_status_code,http_latency_ms,http_error
+2026-04-20T00:59:24.634234Z,0,"org.xnio:provider=""nio"",type=Xnio,worker=""XNIO-1""",96,96,96,104,12,121,121,11,0.000000,0.000000,9.387695,13,26,200,31,

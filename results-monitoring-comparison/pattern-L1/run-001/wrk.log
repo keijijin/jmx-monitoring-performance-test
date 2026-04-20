@@ -1,0 +1,14 @@
+Running 30s test @ http://127.0.0.1:18080/test
+  8 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    24.25ms    3.38ms 120.66ms   97.87%
+    Req/Sec     1.04k    51.75     1.14k    94.00%
+  Latency Distribution
+     50%   24.02ms
+     75%   24.89ms
+     90%   25.62ms
+     99%   28.80ms
+  248317 requests in 30.05s, 23.92MB read
+Requests/sec:   8262.15
+Transfer/sec:    814.92KB
+WRK_JSON:{"duration_seconds":30.054775,"total_requests":248317,"requests_per_second":8262.148028,"avg_latency_ms":24.253464,"p95_latency_ms":26.433000,"p99_latency_ms":28.799000,"errors":0,"non_200_responses":0}
