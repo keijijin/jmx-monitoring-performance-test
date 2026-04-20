@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+<style>text { font-family: Arial, sans-serif; fill: #222; } .axis { stroke: #555; stroke-width: 1; } .bar { fill: #2f6fed; } .grid { stroke: #ddd; stroke-width: 1; } </style>
+<text x="380.0" y="28" text-anchor="middle" font-size="20">Monitoring Comparison RPS</text>
+<line class="axis" x1="70" y1="340" x2="740" y2="340" />
+<line class="axis" x1="70" y1="50" x2="70" y2="340" />
+<line class="grid" x1="70" y1="340.0" x2="740" y2="340.0" />
+<text x="60" y="344.0" text-anchor="end" font-size="12">0.0</text>
+<line class="grid" x1="70" y1="267.5" x2="740" y2="267.5" />
+<text x="60" y="271.5" text-anchor="end" font-size="12">2071.2</text>
+<line class="grid" x1="70" y1="195.0" x2="740" y2="195.0" />
+<text x="60" y="199.0" text-anchor="end" font-size="12">4142.4</text>
+<line class="grid" x1="70" y1="122.5" x2="740" y2="122.5" />
+<text x="60" y="126.5" text-anchor="end" font-size="12">6213.6</text>
+<line class="grid" x1="70" y1="50.0" x2="740" y2="50.0" />
+<text x="60" y="54.0" text-anchor="end" font-size="12">8284.7</text>
+<rect class="bar" x="136.91176470588235" y="50.0" width="95.58823529411765" height="290.0" rx="4" ry="4" />
+<text x="184.70588235294116" y="42.0" text-anchor="middle" font-size="12">8284.7</text>
+<text x="184.70588235294116" y="360" text-anchor="middle" font-size="13">B</text>
+<rect class="bar" x="299.4117647058823" y="50.84786254479019" width="95.58823529411765" height="289.1521374552098" rx="4" ry="4" />
+<text x="347.20588235294116" y="42.84786254479019" text-anchor="middle" font-size="12">8260.5</text>
+<text x="347.20588235294116" y="360" text-anchor="middle" font-size="13">E</text>
+<rect class="bar" x="461.9117647058823" y="51.352343334193336" width="95.58823529411765" height="288.64765666580666" rx="4" ry="4" />
+<text x="509.70588235294116" y="43.352343334193336" text-anchor="middle" font-size="12">8246.1</text>
+<text x="509.70588235294116" y="360" text-anchor="middle" font-size="13">L1</text>
+<rect class="bar" x="624.4117647058823" y="67.47021062779191" width="95.58823529411765" height="272.5297893722081" rx="4" ry="4" />
+<text x="672.2058823529411" y="59.470210627791914" text-anchor="middle" font-size="12">7785.6</text>
+<text x="672.2058823529411" y="360" text-anchor="middle" font-size="13">L30</text>
+</svg>
